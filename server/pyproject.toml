@@ -1,0 +1,9 @@
+[project]
+name = "omnibridge-mcp"
+version = "1.0.0"
+description = "Local MCP Relay Server for dynamically managing a sideloaded iOS OmniBridge app"
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.10.0",
+    "zeroconf>=0.132.0",
+]

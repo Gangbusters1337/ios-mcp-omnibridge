@@ -1,0 +1,77 @@
+name: Build Unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_id:
+        description: "Optional custom Bundle ID (leave default if unsure)"
+        required: false
+        default: "com.omnibridge.ios"
+  push:
+    branches: [ "main", "master" ]
+    paths:
+      - "ios/**"
+      - ".github/workflows/build-unsigned-ipa.yml"
+
+jobs:
+  build-unsigned-ipa:
+    name: Compile Unsigned OmniBridge.ipa
+    runs-on: macos-26
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode Environment
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Install XcodeGen
+        run: |
+          brew install xcodegen
+          xcodegen --version
+
+      - name: Generate Xcode Project
+        working-directory: ios
+        run: |
+          BUNDLE_ID="${{ github.event.inputs.bundle_id || 'com.omnibridge.ios' }}"
+          if [ "$BUNDLE_ID" != "com.omnibridge.ios" ]; then
+            sed -i '' "s/com.omnibridge.ios/$BUNDLE_ID/g" project.yml
+          fi
+          xcodegen generate
+
+      - name: Build Unsigned iOS Archive
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project OmniBridge.xcodeproj \
+            -scheme OmniBridge \
+            -sdk iphoneos \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=NO \
+            archive \
+            -archivePath build/OmniBridge.xcarchive
+
+      - name: Package Unsigned IPA
+        working-directory: ios
+        run: |
+          rm -rf build/Payload build/OmniBridge-unsigned.ipa
+          mkdir -p build/Payload
+          cp -R build/OmniBridge.xcarchive/Products/Applications/OmniBridge.app build/Payload/
+          # Ensure no stray signature artifacts remain so SideStore/Sideloadly sign cleanly
+          rm -rf build/Payload/OmniBridge.app/_CodeSignature
+          cd build
+          zip -qry OmniBridge-unsigned.ipa Payload
+          ls -lh OmniBridge-unsigned.ipa
+
+      - name: Upload Unsigned IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OmniBridge-unsigned-ipa
+          path: ios/build/OmniBridge-unsigned.ipa
+          retention-days: 30

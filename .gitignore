@@ -1,0 +1,11 @@
+# Ignore build artifacts, Python caches, and local runtime state
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+ios/*.xcodeproj/
+ios/build/
+server/data/
+*.ipa
+*.xcarchive

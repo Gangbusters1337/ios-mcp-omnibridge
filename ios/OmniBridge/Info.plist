@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CFBundleDisplayName</key>
+    <string>OmniBridge</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>$(MARKETING_VERSION)</string>
+    <key>CFBundleVersion</key>
+    <string>$(CURRENT_PROJECT_VERSION)</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
+    </dict>
+    <key>UILaunchScreen</key>
+    <dict>
+        <key>UIColorName</key>
+        <string></string>
+    </dict>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+
+    <!-- Custom URL scheme for Apple Shortcuts callbacks: omnibridge://callback?id=...&result=... -->
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>com.omnibridge.ios</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>omnibridge</string>
+            </array>
+        </dict>
+    </array>
+
+    <key>LSApplicationQueriesSchemes</key>
+    <array>
+        <string>shortcuts</string>
+        <string>tel</string>
+        <string>sms</string>
+        <string>mailto</string>
+        <string>maps</string>
+    </array>
+
+    <!-- Allow local LAN & Tailscale ws:// / http:// connections without ATS blocks -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <true/>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
+
+    <!-- Bonjour discovery for local Windows MCP Relay -->
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_omnibridge._tcp</string>
+    </array>
+
+    <!-- Free-account compatible background execution modes -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>audio</string>
+        <string>location</string>
+        <string>bluetooth-central</string>
+        <string>fetch</string>
+        <string>processing</string>
+    </array>
+
+    <!-- Comprehensive Runtime Privacy Usage Descriptions (no paid entitlements required) -->
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>OmniBridge discovers and connects to your local AI MCP relay server over Wi-Fi.</string>
+    <key>NSCameraUsageDescription</key>
+    <string>OmniBridge uses the camera for photo capture, torch control, QR scanning, and on-device OCR when requested by your AI bridge.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>OmniBridge uses the microphone for audio capture and voice commands when requested.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>OmniBridge uses on-device speech recognition when requested by your dynamic tools.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>OmniBridge reads GPS coordinates and compass heading when requested by your AI tools.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>Optional background location keeps the AI bridge awake in Pocket Keep-Alive mode and supports geofences.</string>
+    <key>NSMotionUsageDescription</key>
+    <string>OmniBridge reads accelerometer, gyroscope, barometer, and pedometer sensors when requested.</string>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>OmniBridge scans and communicates with nearby Bluetooth LE hardware and IoT devices.</string>
+    <key>NSBluetoothPeripheralUsageDescription</key>
+    <string>OmniBridge communicates with nearby Bluetooth LE peripherals.</string>
+    <key>NSContactsUsageDescription</key>
+    <string>OmniBridge reads contacts when explicitly requested by your AI bridge tools.</string>
+    <key>NSCalendarsUsageDescription</key>
+    <string>OmniBridge reads and creates calendar events when requested.</string>
+    <key>NSCalendarsFullAccessUsageDescription</key>
+    <string>OmniBridge reads and creates calendar events when requested.</string>
+    <key>NSRemindersUsageDescription</key>
+    <string>OmniBridge reads and creates reminders when requested.</string>
+    <key>NSRemindersFullAccessUsageDescription</key>
+    <string>OmniBridge reads and creates reminders when requested.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>OmniBridge reads photos when explicitly requested by your dynamic apps.</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>OmniBridge saves captured media to your Photo Library when requested.</string>
+</dict>
+</plist>
